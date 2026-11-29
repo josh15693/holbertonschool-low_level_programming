@@ -16,9 +16,14 @@ va_start(ap, n);
 
 while (i < n)
 {
-	printf("%s", va_arg(ap, char *));
+	s = va_arg(ap, char *);
+	if (s == NULL)
+		printf("nil");
+	else
+		printf("%s", s);
+
 	i++;
-	if (i < n)
+	if (i < n && separator != NULL)
 	{
 		printf("%s", separator);
 	}
