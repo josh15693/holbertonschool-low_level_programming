@@ -16,29 +16,26 @@ void print_all(const char * const format, ...)
 	char *sep = "";
 	char *str;
 
-	va_start(args, format);
 	if (format == NULL)
 	{
 		printf("\n");
 		return;
 	}
+	va_start(args, format);
 	while (format[i] != '\0')
 	{
 	switch (format[i])
 	{
 		case 'c':
-			printf("%s", sep);
-			printf("%c", va_arg(args, int));
+			printf("%s%c", sep,  va_arg(args, int));
 			sep = ", ";
 			break;
 		case 'i':
-			printf("%s", sep);
-			printf("%d", va_arg(args, int));
+			printf("%s%d", sep,  va_arg(args, int));
 			sep = ", ";
 			break;
 		case 'f':
-			printf("%s", sep);
-			printf("%f", va_arg(args, double));
+			printf("%s%f", sep, va_arg(args, double));
 			sep = ", ";
 			break;
 		case 's':
