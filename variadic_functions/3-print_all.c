@@ -17,7 +17,8 @@ void print_all(const char * const format, ...)
 	char *str;
 
 	va_start(args, format);
-	if (format[i] == NULL)
+	if (format == NULL)
+		printf("\n");
 		return;
 	while (format[i] != '\0')
 	{
