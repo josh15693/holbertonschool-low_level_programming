@@ -2,7 +2,7 @@
 /**
  * main - prints the name of the program, followed by a new line
  * @argv: array of command-line argument strings
- *
+ * @argc: count of command-line arguments
  * Description: argv[0] holds the program name exactly as it was
  * invoked
  *
