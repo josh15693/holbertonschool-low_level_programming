@@ -31,4 +31,7 @@ ERROR SUMMARY: 1 error from 1 context (the leak).
 - No uninitialised use: the name buffer is fully written, including the terminator (line 30)
 
 ## AI interpretation and verification
-- The AI stated that the remaining 1024 bytes (1066 - 42 from code) was the stdio buffer allocated by printf. Whilst the arithmetic does support this, it is an unverified fact. This represents overconfident reasoning that needs to be checked. 
+- Claim: the AI stated that the remaining 1,024 bytes (1,066 − 42) was the stdio buffer allocated by printf, as fact.
+- Problem: the arithmetic fit, but the claim was unverified when stated, which is overconfident reasoning.
+- Verification: valgrind --trace-malloc=yes showed malloc(1024) before my first allocation and its matching free at exit.
+- Finding: the claim was correct, but it was only justified after the trace.
