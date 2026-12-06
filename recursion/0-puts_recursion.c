@@ -14,7 +14,7 @@ void _puts_recursion(char *s)
 	}
 	else
 	{
-		printf("%c", *s);
+		_putchar(*s);
 		_puts_recursion(s + 1);
 	}
 }
