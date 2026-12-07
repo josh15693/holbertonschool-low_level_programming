@@ -21,11 +21,11 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 		temp = temp->next;
 		node_total++;
 	}
-	
+
 	if (node_total < index + 1)
 		return (NULL);
-	
-	
+
+
 	while (i < index)
 	{
 		head = head->next;
