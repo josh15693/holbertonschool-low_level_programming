@@ -13,9 +13,9 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	dlistint_t *node_to_remove;
 	dlistint_t *preceding_node;
 	dlistint_t *proceeding_node;
-	unsigned int node_count = 0;
-	unsigned int i = 0;
-	
+	unsigned int node_count;
+	unsigned int i;
+
 	if (*head == NULL)
 		return (-1);
 	counter = *head;
@@ -25,11 +25,8 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 		return (-1);
 
 	node_to_remove = *head;
-	while (i < index)
-	{
+	for (i = 0; i < index; i++)
 		node_to_remove = node_to_remove->next;
-		i++;
-	}
 	preceding_node = node_to_remove->prev;
 	proceeding_node = node_to_remove->next;
 	free(node_to_remove);
