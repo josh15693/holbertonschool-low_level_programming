@@ -1,6 +1,13 @@
 #include "hash_tables.h"
 #include <stdlib.h>
-
+/**
+ * hash_table_delete - deletes a hash table
+ * @ht: pointer to the hash table
+ *
+ * Description: Frees every node (key, value and the node itself) in each
+ * list of the array, then frees the array and the table. Does nothing if
+ * @ht is NULL.
+ */
 void hash_table_delete(hash_table_t *ht)
 {
 	unsigned long int i;
