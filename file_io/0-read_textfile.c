@@ -37,7 +37,7 @@ ssize_t read_textfile(const char *filename, size_t letters)
 		free(buf);
 		return (0);
 	}
-	bytes_written = write(fd, buf, bytes_read);
+	bytes_written = write(STDOUT_FILENO, buf, bytes_read);
 
 	close(fd);
 	free(buf);
