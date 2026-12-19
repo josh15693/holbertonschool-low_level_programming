@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+void cleanup(int fd1, int fd2,)
+
 int main(int argc, char *argv[])
 {
 	const char *file_from;
@@ -17,7 +19,7 @@ int main(int argc, char *argv[])
 
 	if (argc != 3)
 	{
-		dprintf(2, "Usage: cp file_from file_to\n");
+		dprintf(STDERR_FILENO, "Usage: cp file_from file_to\n");
 		return (97);
 	}
 
@@ -54,17 +56,7 @@ int main(int argc, char *argv[])
 			free(buf);
 			return (98);
 		}
-		if ((bytes_written = write(fd_file_to, buf, bytes_read)) == -1)
-		{
-			dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
-			close(fd_file_from);
-			close(fd_file_to);
-			free(buf);
-			return (99);
-		}
-		if (bytes_read == bytes_written)
-			continue;
-		else
+		if (((bytes_written = write(fd_file_to, buf, bytes_read)) == -1) || bytes_read != bytes_written)
 		{
 			dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
 			close(fd_file_from);
