@@ -24,11 +24,18 @@ void close_fds(int fd1, int fd2, char *buf)
 		exit(100);
 	}
 }
-
+/**
+ * main - copies the content of one file to another
+ * @argc: number of command line arguments
+ * @argv: array of command line arguments
+ *
+ * Return: 0 on success, 97 on wrong argument count, 98 if file_from can't
+ * be read, 99 if file_to can't be written, 100 if a close fails
+ */
 int main(int argc, char *argv[])
 {
-	const char *file_from;
-	const char *file_to;
+	const char *file_from = argv[1];
+	const char *file_to = argv[2];
 	int fd_file_from = -1;
 	int fd_file_to = -1;
 	ssize_t bytes_read;
@@ -40,10 +47,6 @@ int main(int argc, char *argv[])
 		dprintf(STDERR_FILENO, "Usage: cp file_from file_to\n");
 		return (97);
 	}
-
-	file_from = argv[1];
-	file_to = argv[2];
-
 	fd_file_from = open(file_from, O_RDONLY);
 	if (fd_file_from == -1)
 	{
