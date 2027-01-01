@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
 	int fd_file_to = -1;
 	ssize_t bytes_read;
 	ssize_t bytes_written;
-	char *buf == NULL;
+	char *buf = NULL;
 
 	if (argc != 3)
 	{
@@ -71,24 +71,24 @@ int main(int argc, char *argv[])
 		if (bytes_read == -1)
 		{
 			dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
-			close_fds(fd_file_from, fd_file_to);
+			close_fds(fd_file_from, fd_file_to, buf);
 			return (98);
 		}
 		if (((bytes_written = write(fd_file_to, buf, bytes_read)) == -1) || bytes_read != bytes_written)
 		{
 			dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
-			close_fds(fd_file_from, fd_file_to);
+			close_fds(fd_file_from, fd_file_to, buf);
 			return (99);
 		}
 	}
 	if (close(fd_file_from) == -1)
 	{
-		close_fds(fd_file_from, -1);
+		close_fds(fd_file_from, -1, buf);
 		return (100);
 	}
 	if (close(fd_file_to) == -1)
 	{
-		close_fds(-1, fd_file_to)
+		close_fds(-1, fd_file_to, buf);
 		return (100);
 	}
 	free(buf);
