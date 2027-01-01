@@ -63,7 +63,7 @@ int main(int argc, char *argv[])
 	buf = malloc(1024);
 	if (buf == NULL)
 	{
-		close_fds(fd_file_from, fd_file_to);
+		close_fds(fd_file_from, fd_file_to, buf);
 		return (-1);
 	}
 	while ((bytes_read = read(fd_file_from, buf, 1024)) != 0)
